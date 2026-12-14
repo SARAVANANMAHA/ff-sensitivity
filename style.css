@@ -1,0 +1,214 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #070711;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 35px;
+    letter-spacing: 3px;
+}
+
+header span {
+    color: #00f7ff;
+    text-shadow: 0 0 15px #00f7ff;
+}
+
+header p {
+    color: #aaa;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.card {
+    position: relative;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #10101e;
+    border-radius: 15px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: 15px;
+    background: conic-gradient(
+        from var(--angle),
+        red, orange, yellow, lime,
+        cyan, blue, magenta, red
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rgb 4s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rgb {
+    to {
+        --angle: 360deg;
+    }
+}
+
+h2 {
+    text-align: center;
+    color: #00f7ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00f7ff;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1b1b2e;
+    color: white;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #00eaff, #a100ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px #00eaff;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.box {
+    background: #19192c;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #343450;
+    min-width: 0;
+}
+
+.box label {
+    color: #00f7ff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.box p {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.year {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.sensitivity {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.sensitivity div {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #1b1b30;
+    border-radius: 8px;
+    border-left: 3px solid #00eaff;
+}
+
+.sensitivity strong {
+    color: #00f7ff;
+    font-size: 19px;
+}
+
+.error {
+    color: #ff5555;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.note {
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+    padding: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .specs {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Sensitivity Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>FF <span>SENSITIVITY</span></h1>
+    <p>ALL MOBILE BRANDS | 2023 - 2026</p>
+</header>
+
+<main>
+    <section class="card">
+
+        <h2>⚡ FIND YOUR MOBILE</h2>
+
+        <input
+            type="text"
+            id="mobileSearch"
+            list="mobileList"
+            placeholder="Search mobile model name..."
+            autocomplete="off"
+        >
+
+        <datalist id="mobileList"></datalist>
+
+        <button id="searchBtn">GET SENSITIVITY</button>
+
+        <div id="error" class="error"></div>
+
+        <div id="result" hidden>
+
+            <h2 id="phoneName"></h2>
+            <p class="year" id="phoneYear"></p>
+
+            <div class="specs">
+
+                <div class="box">
+                    <label>RAM</label>
+                    <select id="ram"></select>
+                </div>
+
+                <div class="box">
+                    <label>ROM</label>
+                    <select id="rom"></select>
+                </div>
+
+                <div class="box">
+                    <label>PROCESSOR</label>
+                    <p id="processor"></p>
+                </div>
+
+                <div class="box">
+                    <label>RECOMMENDED DPI</label>
+                    <p id="dpi"></p>
+                </div>
+
+                <div class="box">
+                    <label>FIRE BUTTON SIZE</label>
+                    <p id="fireButton"></p>
+                </div>
+
+            </div>
+
+            <h2>🎯 SENSITIVITY SETTINGS</h2>
+
+            <div class="sensitivity">
+                <div>General <strong id="general"></strong></div>
+                <div>Red Dot <strong id="redDot"></strong></div>
+                <div>2X Scope <strong id="scope2"></strong></div>
+                <div>4X Scope <strong id="scope4"></strong></div>
+                <div>Sniper Scope <strong id="sniper"></strong></div>
+                <div>Free Look <strong id="freeLook"></strong></div>
+            </div>
+
+            <button id="copyBtn">📋 COPY SETTINGS</button>
+
+            <p class="note">
+                These are suggested starting settings.
+                Adjust them according to your gameplay.
+            </p>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>POWERED BY FF SENSITIVITY GENERATOR</p>
+    <p>© 2026 | GAMING EDITION</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
